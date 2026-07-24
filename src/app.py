@@ -1,6 +1,6 @@
 
-from system_info import get_system_information
-from logger import get_logger
+from system.system_info import get_system_information
+from utils.logger import get_logger
 
 logger = get_logger(__name__)
 
