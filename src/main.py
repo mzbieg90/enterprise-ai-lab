@@ -6,7 +6,22 @@ from unittest import result
 from app import display_environment
 from services.math_service import divide
 
+from config.settings import Settings, LoggingSettings, AzureSettings, AISettings
+
 def main():
+    settings = Settings(
+    logging=LoggingSettings(level="INFO"),
+    azure=AzureSettings(
+        endpoint="https://...",
+        api_key="dummy-key",
+        deployment="gpt-4.1-mini",
+    ),
+    ai=AISettings(
+        temperature=0.2,
+        timeout=30,
+        retry_count=3,
+    ),
+)
     parser = argparse.ArgumentParser(
         description="Enterprise AI Lab"
     )
