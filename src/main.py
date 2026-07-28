@@ -1,4 +1,3 @@
-
 import argparse
 import platform
 from unittest import result
@@ -8,20 +7,16 @@ from services.math_service import divide
 
 from config.settings import Settings, LoggingSettings, AzureSettings, AISettings
 
+from dotenv import load_dotenv
+import os
+
+from config import settings
+
+load_dotenv()
+
+
 def main():
-    settings = Settings(
-    logging=LoggingSettings(level="INFO"),
-    azure=AzureSettings(
-        endpoint="https://...",
-        api_key="dummy-key",
-        deployment="gpt-4.1-mini",
-    ),
-    ai=AISettings(
-        temperature=0.2,
-        timeout=30,
-        retry_count=3,
-    ),
-)
+    settings = Settings.from_environment()
     parser = argparse.ArgumentParser(
         description="Enterprise AI Lab"
     )
