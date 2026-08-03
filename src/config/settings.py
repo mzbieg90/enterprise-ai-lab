@@ -6,10 +6,10 @@ class LoggingSettings:
 
 
 @dataclass
-class AzureSettings:
-    endpoint: str
+class LLMSettings:
+    provider: str
     api_key: str
-    deployment: str
+    model: str
 
 
 @dataclass
@@ -22,21 +22,21 @@ class AISettings:
 @dataclass
 class Settings:
     logging: LoggingSettings
-    azure: AzureSettings
+    llm: LLMSettings
     ai: AISettings
 
     @classmethod
     def from_environment(cls):
         errors = []
-        azure_endpoint = os.getenv("AZURE_OPENAI_ENDPOINT")
-        if not azure_endpoint:
-            errors.append("Missing required environment variable: AZURE_OPENAI_ENDPOINT")
-        azure_api_key = os.getenv("AZURE_OPENAI_API_KEY")
-        if not azure_api_key:
-            errors.append("Missing required environment variable: AZURE_OPENAI_API_KEY")
-        azure_deployment = os.getenv("AZURE_OPENAI_DEPLOYMENT")
-        if not azure_deployment:
-            errors.append("Missing required environment variable: AZURE_OPENAI_DEPLOYMENT")
+        llm_provider = os.getenv("LLM_PROVIDER")
+        if not llm_provider:
+            errors.append("Missing required environment variable: LLM_PROVIDER")
+        llm_api_key = os.getenv("LLM_API_KEY")
+        if not llm_api_key:
+            errors.append("Missing required environment variable: LLM_API_KEY")
+        llm_model = os.getenv("LLM_MODEL")
+        if not llm_model:
+            errors.append("Missing required environment variable: LLM_MODEL")
         ai_temperature = None
         try:
             ai_temperature = float(os.getenv("AI_TEMPERATURE"))
@@ -62,10 +62,10 @@ class Settings:
                 )
         return cls(
             logging=LoggingSettings(level=logging_level),
-            azure=AzureSettings(
-                endpoint=azure_endpoint,
-                api_key=azure_api_key,
-                deployment=azure_deployment
+            llm=LLMSettings(
+                provider=llm_provider,
+                api_key=llm_api_key,
+                model=llm_model
             ),
             ai=AISettings(
                 temperature=ai_temperature,
